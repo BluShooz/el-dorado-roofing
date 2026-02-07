@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Dorado Roofing | Premium Roof Installation & Repair | (870) 863-4032</title>
+    <meta name="description"
+        content="El Dorado's most trusted roofing contractor. Free inspections, premium materials, lifetime warranties. Call (870) 863-4032 today.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a5f',
+                        secondary: '#c9a227',
+                        accent: '#8b0000',
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.95) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(90deg, #c9a227 0%, #f4d03f 50%, #c9a227 100%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .pulse-ring {
+            position: relative;
+        }
+
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            background: #c9a227;
+            opacity: 0;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        .testimonial-card {
+            background: white;
+            border-left: 4px solid #c9a227;
+        }
+
+        .count-up {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .mobile-full {
+                width: 100vw;
+                margin-left: calc(-50vw + 50%);
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1e3a5f 0%, #c9a227 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body class="font-sans text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Emergency Banner -->
+    <div class="bg-accent text-white py-2 px-4 text-center text-sm font-semibold animate-pulse">
+        <span class="inline-flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            Storm Damage? 24/7 Emergency Service Available | Call Now: (870) 863-4032
+        </span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="sticky-nav bg-transparent py-4 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center shadow-lg">
+                        <i data-lucide="home" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-serif font-bold text-primary leading-none">El Dorado</h1>
+                        <span class="text-xs font-semibold text-secondary tracking-widest uppercase">Roofing</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#services"
+                        class="text-gray-700 hover:text-secondary font-medium transition-colors">Services</a>
+                    <a href="#why-us" class="text-gray-700 hover:text-secondary font-medium transition-colors">Why
+                        Us</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-secondary font-medium transition-colors">Our
+                        Work</a>
+                    <a href="#testimonials"
+                        class="text-gray-700 hover:text-secondary font-medium transition-colors">Reviews</a>
+                    <a href="tel:8708634032"
+                        class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all btn-ripple pulse-ring">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                        (870) 863-4032
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-primary">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t mt-4 absolute w-full shadow-xl">
+            <div class="flex flex-col p-4 gap-4">
+                <a href="#services" class="text-gray-700 font-medium py-2 border-b">Services</a>
+                <a href="#why-us" class="text-gray-700 font-medium py-2 border-b">Why Us</a>
+                <a href="#gallery" class="text-gray-700 font-medium py-2 border-b">Our Work</a>
+                <a href="#testimonials" class="text-gray-700 font-medium py-2 border-b">Reviews</a>
+                <a href="tel:8708634032"
+                    class="bg-accent text-white px-6 py-4 rounded-lg font-bold text-center text-lg flex items-center justify-center gap-2">
+                    <i data-lucide="phone-call" class="w-6 h-6"></i>
+                    Call (870) 863-4032
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80"
+                alt="Beautiful home with premium roof" class="w-full h-full object-cover scale-110" id="hero-image">
+            <div class="absolute inset-0 hero-gradient"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white space-y-6" id="hero-content">
+                    <div
+                        class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full border border-white/30">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-secondary"></i>
+                        <span class="font-semibold text-sm uppercase tracking-wider">Licensed & Insured</span>
+                    </div>
+
+                    <h1 class="text-5xl lg:text-7xl font-serif font-bold leading-tight text-shadow">
+                        El Dorado's Most <span class="text-secondary">Trusted</span> Roofing Experts
+                    </h1>
+
+                    <p class="text-xl lg:text-2xl text-gray-200 font-light leading-relaxed max-w-xl">
+                        Protecting Arkansas homes with premium craftsmanship, lifetime warranties, and the personal
+                        touch your family deserves.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#quote"
+                            class="gold-shimmer text-primary font-bold px-8 py-4 rounded-full text-lg shadow-2xl hover:shadow-secondary/50 transition-all transform hover:scale-105 flex items-center justify-center gap-2 btn-ripple">
+                            <i data-lucide="calendar" class="w-6 h-6"></i>
+                            Get Free Inspection
+                        </a>
+                        <a href="tel:8708634032"
+                            class="bg-white/10 backdrop-blur-sm border-2 border-white text-white font-bold px-8 py-4 rounded-full text-lg hover:bg-white hover:text-primary transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                            Call (870) 863-4032
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="flex flex-wrap items-center gap-6 pt-8 border-t border-white/20">
+                        <div class="flex items-center gap-2">
+                            <div class="flex text-secondary">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <span class="font-semibold">4.9/5 Rating</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-secondary"></i>
+                            <span class="font-semibold">500+ Homes Protected</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-secondary"></i>
+                            <span class="font-semibold">15+ Years Experience</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Form Card -->
+                <div class="lg:pl-12" id="quote">
+                    <div class="glass-effect rounded-3xl p-8 shadow-2xl float-animation">
+                        <div class="bg-white rounded-2xl p-6 shadow-inner">
+                            <div class="text-center mb-6">
+                                <h3 class="text-2xl font-bold text-primary mb-2">Free Roof Inspection</h3>
+                                <p class="text-gray-600">No obligation. Written estimate within 24 hours.</p>
+                            </div>
+
+                            <form id="lead-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" required
+                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
+                                        placeholder="John Smith">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
+                                        <input type="tel" required
+                                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
+                                            placeholder="(870) 555-0123">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                                        <input type="email" required
+                                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
+                                            placeholder="john@email.com">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Service Needed</label>
+                                    <select
+                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all">
+                                        <option>New Roof Installation</option>
+                                        <option>Roof Repair</option>
+                                        <option>Storm Damage Inspection</option>
+                                        <option>Gutter Installation</option>
+                                        <option>Not Sure - Need Advice</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Message
+                                        (Optional)</label>
+                                    <textarea rows="3"
+                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
+                                        placeholder="Tell us about your project..."></textarea>
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-opacity-90 transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center gap-2 btn-ripple">
+                                    <span id="submit-text">Request Free Inspection</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5" id="submit-icon"></i>
+                                    <div id="submit-loader"
+                                        class="hidden w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin">
+                                    </div>
+                                </button>
+
+                                <p class="text-xs text-center text-gray-500 mt-4">
+                                    <i data-lucide="lock" class="w-3 h-3 inline mr-1"></i>
+                                    Your information is secure. We never share your data.
+                                </p>
+                            </form>
+
+                            <!-- Success Message (Hidden by default) -->
+                            <div id="success-message" class="hidden text-center py-8">
+                                <div
+                                    class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i data-lucide="check" class="w-8 h-8 text-green-600"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-primary mb-2">Thank You!</h4>
+                                <p class="text-gray-600 mb-4">We've received your request. Our team will call you within
+                                    30 minutes.</p>
+                                <p class="text-sm text-gray-500">Reference #: <span
+                                        class="font-mono font-bold">ER-2024-0892</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 opacity-70"></i>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-primary py-16 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0"
+                style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;">
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center text-white">
+                <div class="stat-item">
+                    <div class="text-4xl lg:text-5xl font-bold text-secondary mb-2 count-up" data-target="500">0</div>
+                    <div class="text-sm uppercase tracking-wider opacity-80">Homes Protected</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-4xl lg:text-5xl font-bold text-secondary mb-2 count-up" data-target="15">0</div>
+                    <div class="text-sm uppercase tracking-wider opacity-80">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-4xl lg:text-5xl font-bold text-secondary mb-2 count-up" data-target="50">0</div>
+                    <div class="text-sm uppercase tracking-wider opacity-80">Year Warranties</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-4xl lg:text-5xl font-bold text-secondary mb-2 count-up" data-target="24">0</div>
+                    <div class="text-sm uppercase tracking-wider opacity-80">Hour Response</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-secondary font-bold uppercase tracking-widest text-sm">Our Services</span>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-primary mt-2 mb-4">Complete Roofing Solutions
+                </h2>
+                <p class="text-gray-600 text-lg">From minor repairs to complete replacements, we handle every project
+                    with the same commitment to excellence and attention to detail.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card rounded-2xl p-8 card-hover group cursor-pointer">
+                    <div
+                        class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="home" class="w-8 h-8 text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3">New Roof Installation</h3>
+                    <p class="text-gray-600 mb-4">Premium asphalt shingles, metal roofing, and specialty materials
+                        installed by certified craftsmen.</p>
+                    <a href="#quote"
+                        class="inline-flex items-center text-secondary font-semibold hover:gap-2 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card rounded-2xl p-8 card-hover group cursor-pointer">
+                    <div
+                        class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="wrench" class="w-8 h-8 text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3">Roof Repair</h3>
+                    <p class="text-gray-600 mb-4">Fast, reliable repairs for leaks, storm damage, and wear. We fix it
+                        right the first time.</p>
+                    <a href="#quote"
+                        class="inline-flex items-center text-secondary font-semibold hover:gap-2 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card rounded-2xl p-8 card-hover group cursor-pointer">
+                    <div
+                        class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="cloud-lightning" class="w-8 h-8 text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3">Storm Damage</h3>
+                    <p class="text-gray-600 mb-4">Emergency response and insurance claim assistance. 24/7 availability
+                        for urgent repairs.</p>
+                    <a href="#quote"
+                        class="inline-flex items-center text-secondary font-semibold hover:gap-2 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="service-card rounded-2xl p-8 card-hover group cursor-pointer">
+                    <div
+                        class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="droplets" class="w-8 h-8 text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3">Gutters & Downspouts</h3>
+                    <p class="text-gray-600 mb-4">Seamless gutter installation and protection systems to safeguard your
+                        foundation.</p>
+                    <a href="#quote"
+                        class="inline-flex items-center text-secondary font-semibold hover:gap-2 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="service-card rounded-2xl p-8 card-hover group cursor-pointer">
+                    <div
+                        class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="search" class="w-8 h-8 text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3">Free Inspections</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive roof assessments with detailed photo reports and honest
+                        recommendations.</p>
+                    <a href="#quote"
+                        class="inline-flex items-center text-secondary font-semibold hover:gap-2 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="service-card rounded-2xl p-8 card-hover group cursor-pointer">
+                    <div
+                        class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="shield" class="w-8 h-8 text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3">Roof Maintenance</h3>
+                    <p class="text-gray-600 mb-4">Annual maintenance plans to extend your roof's life and prevent costly
+                        repairs.</p>
+                    <a href="#quote"
+                        class="inline-flex items-center text-secondary font-semibold hover:gap-2 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-secondary/20 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/20 rounded-full blur-2xl"></div>
+
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=800&q=80"
+                            alt="Professional roofing team at work"
+                            class="w-full h-auto transform hover:scale-105 transition-transform duration-700">
+
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8">
+                            <div class="flex items-center gap-4 text-white">
+                                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
+                                    <i data-lucide="play" class="w-6 h-6 text-primary fill-current"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold">See Our Work</p>
+                                    <p class="text-sm opacity-80">Watch how we protect homes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge -->
+                    <div
+                        class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-6 max-w-xs hidden lg:block">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="check-circle" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-primary">100% Satisfaction</p>
+                                <p class="text-sm text-gray-600">Guaranteed on every project</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-secondary font-bold uppercase tracking-widest text-sm">Why El Dorado
+                        Roofing</span>
+                    <h2 class="text-4xl lg:text-5xl font-serif font-bold text-primary mt-2 mb-6">The Local Experts Who
+                        Treat Your Home Like Our Own</h2>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary mb-1">Local Arkansas Experts</h4>
+                                <p class="text-gray-600">We know El Dorado weather and building codes. We're your
+                                    neighbors, not a storm-chasing crew.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="badge-check" class="w-6 h-6 text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary mb-1">Premium Materials</h4>
+                                <p class="text-gray-600">GAF, CertainTeed, and Owens Corning certified installer. Only
+                                    the best for your home.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="file-text" class="w-6 h-6 text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary mb-1">Insurance Specialists</h4>
+                                <p class="text-gray-600">We handle the paperwork. Our team works directly with your
+                                    insurance to maximize your claim.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-6 h-6 text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary mb-1">On-Time Guarantee</h4>
+                                <p class="text-gray-600">We start when we say and finish on schedule. No excuses, no
+                                    delays, no surprises.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-6 bg-light rounded-2xl border-l-4 border-secondary">
+                        <p class="text-primary font-semibold italic">"We didn't just get a new roof—we got peace of
+                            mind. The crew was professional, cleaned up perfectly, and the final result exceeded our
+                            expectations."</p>
+                        <p class="text-gray-600 mt-2">— Sarah M., El Dorado Homeowner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 bg-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0"
+                style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-secondary font-bold uppercase tracking-widest text-sm">Our Process</span>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold mt-2 mb-4">Simple. Transparent. Stress-Free.</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center relative">
+                    <div
+                        class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-2xl mx-auto mb-4 relative z-10">
+                        1</div>
+                    <h3 class="text-xl font-bold mb-2">Free Inspection</h3>
+                    <p class="text-gray-300 text-sm">We thoroughly assess your roof and provide a detailed photo report.
+                    </p>
+
+                    <!-- Connector -->
+                    <div class="hidden md:block absolute top-10 left-1/2 w-full h-0.5 bg-secondary/30 -z-0"></div>
+                </div>
+
+                <div class="text-center relative">
+                    <div
+                        class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-2xl mx-auto mb-4 relative z-10">
+                        2</div>
+                    <h3 class="text-xl font-bold mb-2">Honest Quote</h3>
+                    <p class="text-gray-300 text-sm">Clear, upfront pricing with no hidden fees or high-pressure
+                        tactics.</p>
+
+                    <div class="hidden md:block absolute top-10 left-1/2 w-full h-0.5 bg-secondary/30 -z-0"></div>
+                </div>
+
+                <div class="text-center relative">
+                    <div
+                        class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-2xl mx-auto mb-4 relative z-10">
+                        3</div>
+                    <h3 class="text-xl font-bold mb-2">Expert Installation</h3>
+                    <p class="text-gray-300 text-sm">Our certified crew completes most jobs in 1-2 days with minimal
+                        disruption.</p>
+
+                    <div class="hidden md:block absolute top-10 left-1/2 w-full h-0.5 bg-secondary/30 -z-0"></div>
+                </div>
+
+                <div class="text-center relative">
+                    <div
+                        class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-2xl mx-auto mb-4 relative z-10">
+                        4</div>
+                    <h3 class="text-xl font-bold mb-2">Lifetime Protection</h3>
+                    <p class="text-gray-300 text-sm">Comprehensive warranty and ongoing support for total peace of mind.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-secondary font-bold uppercase tracking-widest text-sm">Testimonials</span>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-primary mt-2 mb-4">What Your Neighbors Say
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="flex text-secondary mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"After the hail storm, they handled everything with my
+                        insurance. The new roof looks incredible and the crew was so respectful of our property. Highly
+                        recommend!"</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            MJ</div>
+                        <div>
+                            <p class="font-bold text-primary">Michael Johnson</p>
+                            <p class="text-sm text-gray-500">El Dorado, AR</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="flex text-secondary mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Best contractor experience we've ever had. They showed up on
+                        time, finished early, and left our yard cleaner than they found it. The price was fair and the
+                        work is top-notch."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            LW</div>
+                        <div>
+                            <p class="font-bold text-primary">Lisa Williams</p>
+                            <p class="text-sm text-gray-500">El Dorado, AR</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="flex text-secondary mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"We got three quotes and El Dorado Roofing was the most
+                        thorough. They explained everything and helped us choose the right shingles for our home. Five
+                        stars!"</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            RD</div>
+                        <div>
+                            <p class="font-bold text-primary">Robert Davis</p>
+                            <p class="text-sm text-gray-500">El Dorado, AR</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div
+                class="mt-16 flex flex-wrap justify-center items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all">
+                <div class="flex items-center gap-2 text-primary font-bold text-xl">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    <span>GAF Certified</span>
+                </div>
+                <div class="flex items-center gap-2 text-primary font-bold text-xl">
+                    <i data-lucide="award" class="w-8 h-8"></i>
+                    <span>BBB A+ Rated</span>
+                </div>
+                <div class="flex items-center gap-2 text-primary font-bold text-xl">
+                    <i data-lucide="check-circle" class="w-8 h-8"></i>
+                    <span>Fully Insured</span>
+                </div>
+                <div class="flex items-center gap-2 text-primary font-bold text-xl">
+                    <i data-lucide="badge" class="w-8 h-8"></i>
+                    <span>Licensed Contractor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1920&q=80"
+                alt="Beautiful roof at sunset" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-primary/90"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-4xl lg:text-6xl font-serif font-bold text-white mb-6">Ready to Protect Your Home?</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">Don't wait for a leak. Get a free, no-obligation
+                inspection today and know exactly where your roof stands.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="tel:8708634032"
+                    class="gold-shimmer text-primary font-bold px-10 py-5 rounded-full text-xl shadow-2xl hover:scale-105 transition-transform flex items-center gap-3 btn-ripple">
+                    <i data-lucide="phone-call" class="w-6 h-6"></i>
+                    Call (870) 863-4032
+                </a>
+                <a href="mailto:eldoradoroofing2@gmail.com"
+                    class="bg-white/10 backdrop-blur-sm border-2 border-white text-white font-bold px-10 py-5 rounded-full text-xl hover:bg-white hover:text-primary transition-all flex items-center gap-3">
+                    <i data-lucide="mail" class="w-6 h-6"></i>
+                    Email Us
+                </a>
+            </div>
+
+            <p class="text-gray-400 mt-6 text-sm">Free estimates • Same-day response • No pressure guarantee</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
+                            <i data-lucide="home" class="w-6 h-6 text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-serif font-bold">El Dorado</h3>
+                            <span class="text-xs text-secondary tracking-widest uppercase">Roofing</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Protecting Arkansas families with integrity, craftsmanship, and
+                        unmatched customer service since 2009.</p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-secondary">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#why-us" class="hover:text-white transition-colors">Why Choose Us</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">Reviews</a></li>
+                        <li><a href="#quote" class="hover:text-white transition-colors">Free Quote</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-secondary">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Roof Installation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Roof Repair</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Storm Damage</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Gutters</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-secondary">Contact Us</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-secondary flex-shrink-0 mt-0.5"></i>
+                            <span>El Dorado, Arkansas 71730</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-secondary flex-shrink-0"></i>
+                            <a href="tel:8708634032" class="hover:text-white transition-colors">(870) 863-4032</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-secondary flex-shrink-0"></i>
+                            <a href="mailto:eldoradoroofing2@gmail.com"
+                                class="hover:text-white transition-colors">eldoradoroofing2@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-secondary flex-shrink-0"></i>
+                            <span>Mon-Fri: 7AM-6PM<br>Emergency: 24/7</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">&copy; 2024 El Dorado Roofing. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile CTA -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-2xl lg:hidden z-50">
+        <div class="flex gap-3">
+            <a href="tel:8708634032"
+                class="flex-1 bg-accent text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+                Call Now
+            </a>
+            <a href="#quote"
+                class="flex-1 bg-primary text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                Free Quote
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Hero Animations
+        gsap.from('#hero-content > *', {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+
+        gsap.from('#quote', {
+            x: 100,
+            opacity: 0,
+            duration: 1.2,
+            delay: 0.5,
+            ease: 'power3.out'
+        });
+
+        // Parallax Hero Image
+        gsap.to('#hero-image', {
+            yPercent: 20,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: 'body',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        // Stats Counter Animation
+        const stats = document.querySelectorAll('.count-up');
+        stats.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-target'));
+
+            ScrollTrigger.create({
+                trigger: stat,
+                start: 'top 80%',
+                onEnter: () => {
+                    gsap.to(stat, {
+                        innerHTML: target,
+                        duration: 2,
+                        snap: { innerHTML: 1 },
+                        ease: 'power2.out'
+                    });
+                },
+                once: true
+            });
+        });
+
+        // Service Cards Animation
+        gsap.utils.toArray('.service-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.6,
+                delay: i * 0.1,
+                ease: 'power3.out'
+            });
+        });
+
+        // Testimonial Cards Animation
+        gsap.utils.toArray('.testimonial-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                },
+                y: 30,
+                opacity: 0,
+                duration: 0.6,
+                delay: i * 0.15,
+                ease: 'power3.out'
+            });
+        });
+
+        // Form Handling
+        const form = document.getElementById('lead-form');
+        const submitText = document.getElementById('submit-text');
+        const submitIcon = document.getElementById('submit-icon');
+        const submitLoader = document.getElementById('submit-loader');
+        const successMessage = document.getElementById('success-message');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Show loading state
+            submitText.textContent = 'Sending...';
+            submitIcon.classList.add('hidden');
+            submitLoader.classList.remove('hidden');
+
+            // Simulate API call
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+
+                // Success animation
+                gsap.from(successMessage, {
+                    scale: 0.8,
+                    opacity: 0,
+                    duration: 0.5,
+                    ease: 'back.out(1.7)'
+                });
+
+                // Reset after 5 seconds for demo
+                setTimeout(() => {
+                    form.reset();
+                    form.style.display = 'block';
+                    successMessage.classList.add('hidden');
+                    submitText.textContent = 'Request Free Inspection';
+                    submitIcon.classList.remove('hidden');
+                    submitLoader.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('.btn-ripple').forEach(button => {
+            button.addEventListener('click', function (e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '0';
+                ripple.style.height = '0';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.6)';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.pointerEvents = 'none';
+
+                this.appendChild(ripple);
+
+                gsap.to(ripple, {
+                    width: 300,
+                    height: 300,
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: 'power2.out',
+                    onComplete: () => ripple.remove()
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
